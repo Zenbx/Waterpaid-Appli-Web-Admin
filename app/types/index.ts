@@ -4,7 +4,7 @@
  * This file contains all TypeScript type definitions for the application.
  * Following the development charter with snake_case for properties.
  * 
- * @author WaterPaid Team - Thomas Djotio Ndié
+ * @author WaterPaid Team - Dr Anne Marie CHANA
  * @date 2025-01-02
  * @updated 2025-12-23 - Modified login to use phone_number instead of email
  */
@@ -196,12 +196,36 @@ export interface Alert {
 /**
  * Dashboard statistics
  */
+/**
+ * Dashboard statistics interface
+ * Contains all metrics displayed on the admin dashboard
+ */
 export interface DashboardStats {
-    user_info: AdminUser;
-    total_refills: number;
-    total_spent: number;
+    // User metrics
+    total_users: number;
+    active_users: number;
+    new_users_this_month: number;
+    
+    // Meter metrics
+    total_meters: number;
     active_meters: number;
-    recent_refills: Refill[];
+    attributed_meters: number;
+    unattributed_meters: number;
+    
+    // Financial metrics
+    total_revenue: number;
+    revenue_this_month: number;
+    revenue_today: number;
+    
+    // Activity metrics
+    recent_activities_count: number;
+    pending_issues_count: number;
+    
+    // Additional data
+    meters_by_state: Record<string, number>;
+    
+    // Metadata
+    last_updated: string;
 }
 
 export interface Refill {
